@@ -13,9 +13,14 @@ import os
 LINE = "Good news: the database was 98% full, so I freed up 100% of it."
 
 
-def main():
+def validate(line):
     # The gate accepts 1..140 characters of UTF-8 text, one line.
-    assert 1 <= len(LINE) <= 140, len(LINE)
+    assert 1 <= len(line) <= 140, len(line)
+    return line
+
+
+def main():
+    validate(LINE)
     assert "\n" not in LINE and LINE == LINE.strip()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
